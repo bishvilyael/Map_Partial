@@ -45,7 +45,12 @@ function normalizeDescriptionHtml(html) {
 function stripHtml(html) {
   const div = document.createElement('div');
   div.innerHTML = html || '';
-  return (div.textContent || div.innerText || '').trim();
+  div.querySelectorAll('br').forEach(el => el.replaceWith('\n'));
+  div.querySelectorAll('p, div, li, tr').forEach(el => {
+    el.insertAdjacentText('beforebegin', '\n');
+    el.insertAdjacentText('afterend', '\n');
+  });
+  return (div.textContent || div.innerText || '').split(/\n+/).map(x => x.trim()).filter(Boolean).join('\n');
 }
 function createMarkerIcon(labelText) {
   return L.divIcon({
